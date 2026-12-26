@@ -192,10 +192,13 @@ def main():
     data = sys.stdin.read().strip().split()
     if not data:
         return
-    nums = [int(x) for x in data[:16]]
-    if len(nums) != 16:
-        return
-    print(solve(nums))
+    nums = [int(x) for x in data]
+    # A test file holds several boards, 4 lines / 16 numbers each,
+    # answered with one number a line, in the same order.
+    out = []
+    for i in range(0, len(nums) - 15, 16):
+        out.append(str(solve(nums[i:i + 16])))
+    sys.stdout.write("\n".join(out) + ("\n" if out else ""))
 
 
 if __name__ == "__main__":
